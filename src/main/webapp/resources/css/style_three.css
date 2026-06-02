@@ -1,0 +1,3 @@
+*:is(.target > *) {
+    background-color: aquamarine !important;
+}

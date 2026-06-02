@@ -1,0 +1,4 @@
+/* Without the !important tag the style gets overriden by the class style */
+div:has(>h1~img) {
+    background-color: aquamarine !important;
+}

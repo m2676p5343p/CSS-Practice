@@ -1,0 +1,67 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:h="jakarta.faces.html"
+        xmlns:f="jakarta.faces.core">
+        
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+        <title>Challenge One</title>
+        <style>
+            .challenge {
+                border-style: solid;
+                border-width: 2px;
+                border-color: black;
+                background-color: white;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="content">
+            <p>
+                This page consists of a number of &lt;div&gt;s (each bordered in black).
+                Some of the &lt;div&gt;s contain &lt;img&gt;s and some contain headings of various sizes.
+                The goal is to change the background colour of any &lt;div&gt;s that have both an &lt;img&gt; and a &lt;h1&gt; as immediate children.
+
+                This is achieved purely using CSS. Note that the <i>Go!</i> button does use JavaScript, but only to attach the CSS file to the document
+                so the background colour change will happen only after the button is pressed.
+            </p>
+            <div class="challenge" style="width:1200px; height:900px; padding: 10px;">
+                <h1>h1</h1>
+                <h:graphicImage library="images" name="spiral.png" style="height:50px"/>
+                <div class="challenge" style="width:600px; height:550px; padding:10px;">
+                    <h2>h2</h2>
+                    <h:graphicImage library="images" name="fish.png" style="height:50px"/>
+                    <div class="challenge" style="width:150px; height:100px;">
+                        <h:graphicImage library="images" name="heart.png" style="height:50px"/>
+                    </div>
+                    <div class="challenge" style="width:210px; height:300px;">
+                        <h1>h1</h1>
+                        <div class="challenge" style="width:100px; height:100px;">
+                            <h1>h1</h1>
+                        </div>
+                        <h3>h3</h3>
+                        <h:graphicImage library="images" name="anchor.png" style="height:50px"/>
+                    </div>
+                </div>
+                <div class="challenge" style="width:300px; height:200px;">
+                    <h1>h1</h1>
+                </div>
+            </div>
+            <div class="challenge" style="width: 600px; height:200px;">
+                <h:graphicImage library="images" name="moon.png" style="height:50px"/>
+            </div>
+            <input type="button" id="activate" value="Go!"/>
+            <script>
+                document.getElementById("activate").addEventListener("click", () => {
+                    var link = document.createElement("link");
+                    link.setAttribute("rel", "stylesheet");
+                    link.setAttribute("href", "resources/css/style_one.css");
+                    document.head.appendChild(link);
+                } );
+            </script>
+        </div>
+    </body>
+</html>

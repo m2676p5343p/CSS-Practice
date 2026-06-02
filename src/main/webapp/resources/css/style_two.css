@@ -1,0 +1,3 @@
+*:has(> .target) {
+    background-color: aquamarine !important;
+}

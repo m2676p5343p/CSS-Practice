@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.example.cssprac</groupId>
+  <artifactId>cssprac</artifactId>
+  <version>1.0.0</version>
+  <packaging>war</packaging>
+
+  <name>cssprac Maven Webapp</name>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>25</maven.compiler.release>
+    <version.server>40.0.0.Final</version.server>
+    <version.bom.ee>${version.server}</version.bom.ee>
+    <version.plugin.wildfly>5.1.0.Final</version.plugin.wildfly>
+  </properties>
+
+  <repositories>
+  	<repository>
+  		<id>jboss-public-maven-repository</id>
+  		<name>Jboss Public Maven Repository</name>
+  		<url>https://repository.jboss.org/nexus/content/groups/public/</url>
+  		<releases>
+  			<enabled>true</enabled>
+  			<updatePolicy>never</updatePolicy>
+  		</releases>
+  		<snapshots>
+  			<enabled>true</enabled>
+  			<updatePolicy>never</updatePolicy>
+  		</snapshots>
+  		<layout>default</layout>
+  	</repository>
+  </repositories>
+
+  <pluginRepositories>
+  	<pluginRepository>
+  		<id>jboss-public-maven-repository</id>
+  		<name>JBoss Public Maven Repository</name>
+  		<url>https://repository.jboss.org/nexus/content/groups/public/</url>
+  		<releases>
+  			<enabled>true</enabled>
+  		</releases>
+  		<snapshots>
+  			<enabled>true</enabled>
+  		</snapshots>
+  	</pluginRepository>
+  </pluginRepositories>
+
+  <dependencyManagement>
+  	<dependencies>
+  		<dependency>
+  			<groupId>org.wildfly.bom</groupId>
+  			<artifactId>wildfly-ee-with-tools</artifactId>
+  			<version>${version.bom.ee}</version>
+  			<type>pom</type>
+  			<scope>import</scope>
+  		</dependency>
+  	</dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+  		<groupId>jakarta.servlet</groupId>
+  		<artifactId>jakarta.servlet-api</artifactId>
+  		<scope>provided</scope>
+  	</dependency>
+  	
+  	<dependency>
+        <groupId>jakarta.enterprise</groupId>
+        <artifactId>jakarta.enterprise.cdi-api</artifactId>
+        <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+        <groupId>jakarta.annotation</groupId>
+        <artifactId>jakarta.annotation-api</artifactId>
+        <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+        <groupId>jakarta.faces</groupId>
+        <artifactId>jakarta.faces-api</artifactId>
+        <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>cssprac</finalName>
+    <pluginManagement><!-- lock down plugins versions to avoid using Maven defaults (may be moved to parent pom) -->
+      <plugins>
+        <plugin>
+          <artifactId>maven-clean-plugin</artifactId>
+          <version>3.1.0</version>
+        </plugin>
+        <!-- see http://maven.apache.org/ref/current/maven-core/default-bindings.html#Plugin_bindings_for_war_packaging -->
+        <plugin>
+          <artifactId>maven-resources-plugin</artifactId>
+          <version>3.0.2</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.8.0</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>2.22.1</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-war-plugin</artifactId>
+          <version>3.2.2</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-install-plugin</artifactId>
+          <version>2.5.2</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-deploy-plugin</artifactId>
+          <version>2.8.2</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+    <plugins>
+      <plugin>
+			<groupId>org.wildfly.plugins</groupId>
+			<artifactId>wildfly-maven-plugin</artifactId>
+			<version>${version.plugin.wildfly}</version>
+			<executions>
+				<execution>
+					<goals>
+						<goal>deploy-only</goal>
+					</goals>
+				</execution>
+			</executions>
+		</plugin>
+    </plugins>
+  </build>
+</project>
